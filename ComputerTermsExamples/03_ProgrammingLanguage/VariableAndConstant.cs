@@ -29,7 +29,7 @@ public class VariableAndConstant
             _hp = remainingHp;
         }
 
-        // Player의 체력을 확인하기 위한 메서드
+        // 테스트에서 Player의 체력을 확인하기 위해 추가한 메서드
         public int GetHp()
         {
             return _hp;
@@ -50,7 +50,7 @@ public class VariableAndConstant
         Assert.That(hp, Is.EqualTo(50)); // 필드는 호출 사이에도 남아 있어서 두 번의 피해가 모두 기록된다.
     }
 
-    // 5. C3의 변수 사용 규칙 - 2) 값을 넣기 전에는 읽을 수 없다.
+    // 5. C#의 변수 사용 규칙 - 2) 값을 넣기 전에는 읽을 수 없다.
     public class Stats
     {
         public int Level;
@@ -94,8 +94,8 @@ public class VariableAndConstant
         double pi = Math.PI; // Math.PI : 원주율을 담은 상수 (System.Math 클래스)
         int maxValue = int.MaxValue; // int.MaxValue : int에 담을 수 있는 가장 큰 값을 담은 상수
 
-        Assert.That(pi, Is.EqualTo(3.14159).Within(0.00001)); // Within : 허용 오차 안이면 같다.
-        Assert.That(maxValue, Is.EqualTo(2147483647)); // 2^31-1
+        Assert.That(pi, Is.EqualTo(3.14159).Within(0.00001)); // Within : 허용 오차 안이면 같다고 보는 NUnit 메서드
+        Assert.That(maxValue, Is.EqualTo(2147483647)); // 2의 31제곱 - 1
     }
 
     // 7. readonly - const와 readonly를 함께 쓴 클래스
@@ -120,7 +120,7 @@ public class VariableAndConstant
         }
     }
 
-    // readonly 필드는 객체마다 다른 값을 가질 수 있음을 확인한다.
+    // readonly 필드는 객체마다 다른 값을 가질 수 있고, const는 클래스에 하나뿐임을 확인한다.
     [Test]
     public void Section7_ReadonlyCanDifferPerObject()
     {
@@ -146,7 +146,7 @@ public class VariableAndConstant
         _scores.Add(90);
 
         // 여기서 _scores = new List<int>(); 를 쓰면 컴파일 오류(CS0191)가 난다.
-        int count = _scores.Count; // Count : List에 들어 있는 요소의 개수 (List의 프로퍼티라 파라미터가 없고, LINQ의 Count()와 다르다.
+        int count = _scores.Count; // Count : List에 들어 있는 요소의 개수 (List의 프로퍼티라 파라미터가 없고, LINQ의 Count()와 다르다.)
 
         Assert.That(count, Is.EqualTo(1));
     }
